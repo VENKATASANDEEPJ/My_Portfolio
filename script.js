@@ -1,112 +1,108 @@
+
 document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-    const revealElements = document.querySelectorAll(".reveal");
+  // Reveal content as it enters the viewport.
+  const revealElements = document.querySelectorAll(".reveal");
 
-    /*
-     * Reveal sections as they enter the viewport.
-     */
-
-    if (!("IntersectionObserver" in window)) {
-
-        revealElements.forEach((element) => {
-            element.classList.add("is-visible");
-        });
-
-        return;
-    }
-
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => {
+      element.classList.add("is-visible");
+    });
+  } else {
     const observer = new IntersectionObserver(
-        (entries, observerInstance) => {
+      (entries, observerInstance) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-            entries.forEach((entry) => {
-
-                if (!entry.isIntersecting) {
-                    return;
-                }
-
-                const element = entry.target;
-
-                const position =
-                    element.getBoundingClientRect().top /
-                    window.innerHeight;
-
-                const depth = Math.min(
-                    Math.max(position, 0.2),
-                    1.2
-                );
-
-                const duration =
-                    0.55 + depth * 0.25;
-
-                element.style.setProperty(
-                    "--reveal-duration",
-                    `${duration}s`
-                );
-
-                element.classList.add("is-visible");
-
-                observerInstance.unobserve(element);
-            });
-
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -8% 0px"
-        }
+          entry.target.classList.add("is-visible");
+          observerInstance.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      }
     );
 
     revealElements.forEach((element) => {
-        observer.observe(element);
+      observer.observe(element);
+    });
+  }
+
+  // Give the hero atmosphere a little depth on pointer devices.
+  const hero = document.querySelector(".hero");
+  const heroArt = document.querySelector(".hero-art");
+  const canHover = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (hero && heroArt && canHover && !reduceMotion) {
+    hero.addEventListener("pointermove", (event) => {
+      const bounds = hero.getBoundingClientRect();
+
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+      heroArt.style.transform =
+        `translate3d(${x * -10}px, ${y * -10}px, 0)`;
     });
 
+    hero.addEventListener("pointerleave", () => {
+      heroArt.style.transform = "";
+    });
+  }
 
-    /*
-     * Subtle project-card interaction.
-     * Keeps the UI responsive without heavy animation.
-     */
+  // Project visuals respond gently to pointer movement.
+  const cards = document.querySelectorAll(".case-study");
 
-    const cards =
-        document.querySelectorAll(".project-card");
-
+  if (canHover && !reduceMotion) {
     cards.forEach((card) => {
+      const visual = card.querySelector(".case-visual");
 
-        card.addEventListener("mousemove", (event) => {
+      if (!visual) return;
 
-            const rect =
-                card.getBoundingClientRect();
+      card.addEventListener("pointermove", (event) => {
+        const bounds = visual.getBoundingClientRect();
 
-            const x =
-                ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
 
-            const y =
-                ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+        visual.style.setProperty("--pointer-x", `${x * 12}px`);
+        visual.style.setProperty("--pointer-y", `${y * 12}px`);
+      });
 
-            card.style.transform =
-                `translateY(-8px) perspective(900px)
-                 rotateX(${y * -1.2}deg)
-                 rotateY(${x * 1.2}deg)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-
-            card.style.transform = "";
-        });
-
+      card.addEventListener("pointerleave", () => {
+        visual.style.setProperty("--pointer-x", "0px");
+        visual.style.setProperty("--pointer-y", "0px");
+      });
     });
+  }
 
+  // Keep the copyright year current.
+  const year = document.querySelector("#year");
 
-    /*
-     * Current year in footer.
-     * Your HTML already says 2026, but this keeps it current automatically.
-     */
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
-    const footerYear =
-        document.querySelector(".site-footer p");
+  // Mark the active section in the URL as navigation occurs.
+  // This remains optional and never blocks normal navigation.
+  const internalLinks = document.querySelectorAll('a[href^="#"]');
 
-    if (footerYear) {
+  internalLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = link.getAttribute("href");
 
-        footerYear.textContent =
-            `© ${new Date().getFullYear()} J Venkata Sandeep`;
-    }
+      if (targetId && targetId.length > 1) {
+        const target = document.querySelector(targetId);
 
+        if (target) {
+          target.setAttribute("tabindex", "-1");
+        }
+      }
+    });
+  });
 });
