@@ -2112,3 +2112,23 @@ button {
     transform: none;
   }
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 30px;
+  margin-top: 25px;
+}
+
+.contact-links .contact-button {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .contact-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
