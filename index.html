@@ -281,8 +281,10 @@
       <div class="certification-row"><span class="mono">CERTIFICATIONS</span><p>Unity Certified Associate — Game Developer <i>·</i> Java Programming — Sanfoundry <i>·</i> Python Programming — Internshala <i>·</i> Introduction to Programming I — Saylor University / Skill India Digital Hub</p></div>
     </section>
 
-    <section class="contact-section section-wrap" id="contact">
+   ```html
+<section class="contact-section section-wrap" id="contact">
   <p class="eyebrow">LET'S CONNECT</p>
+
   <h2>Let's build something<br><em>meaningful together.</em></h2>
 
   <p class="contact-intro">
@@ -291,23 +293,33 @@
   </p>
 
   <div class="contact-links">
-    <a class="contact-button" href="mailto:venkatasandeepj0987@gmail.com">
-      EMAIL: venkatasandeepj0987@gmail.com ↗
+    <a class="contact-card email-card"
+       href="mailto:venkatasandeepj0987@gmail.com">
+      <span class="contact-label">EMAIL ME</span>
+      <strong>venkatasandeepj0987@gmail.com</strong>
+      <span class="contact-arrow">↗</span>
     </a>
 
-    <a class="contact-button"
+    <a class="contact-card linkedin-card"
        href="https://www.linkedin.com/in/j-v-sandeep/"
-       target="_blank" rel="noopener noreferrer">
-      LINKEDIN ↗
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Visit my LinkedIn profile">
+      <span class="contact-label">PROFESSIONAL NETWORK</span>
+      <strong>LinkedIn</strong>
+      <span class="contact-arrow">↗</span>
     </a>
 
-    <a class="contact-button"
+    <a class="contact-card github-card"
        href="https://github.com/VENKATASANDEEPJ"
-       target="_blank" rel="noopener noreferrer">
-      GITHUB ↗
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Explore my GitHub repositories">
+      <span class="contact-label">CODE & PROJECTS</span>
+      <strong>GitHub</strong>
+      <span class="contact-arrow">↗</span>
     </a>
   </div>
 </section>
+```
 
   <footer class="site-footer">
     <a class="brand" href="#home" aria-label="Back to top">JVS<span class="brand-slash">/</span></a>
